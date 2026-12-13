@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Sparkles } from 'lucide-react';
-import { COMBOS, SERVICES, waLink } from '../data/siteData';
+import { COMBOS, NFC_COMBOS, SERVICES, waLink } from '../data/siteData';
 import AnimatedCounter from '../components/AnimatedCounter';
 import TiltCard from '../components/TiltCard';
 import { WhatsAppIcon } from '../components/Icons3D';
@@ -53,7 +53,7 @@ export default function Pricing() {
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-cyan-300">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Combos hasta 35% OFF · Cotizador en Vivo</span>
+            <span>Combos hasta 39% OFF · Cotizador en Vivo</span>
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold text-white sm:text-5xl">
             Combos Estrella y Cotizador Inteligente
@@ -62,6 +62,58 @@ export default function Pricing() {
             Elige uno de nuestros paquetes todo-en-uno o arma tu propia cotización a medida en segundos.
           </p>
         </motion.div>
+
+        {/* 3 COMBOS NFC ESPECIALIZADOS */}
+        <div className="mt-12">
+          <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-400">
+                Tecnología de Contacto · Hasta 39% OFF
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+                Combos Tarjetas Digitales &amp; Chip NFC
+              </h2>
+            </div>
+            <span className="text-xs text-slate-400">Solo perfil digital sin tarjeta física: S/ 60</span>
+          </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {NFC_COMBOS.map((c) => (
+              <TiltCard key={c.id} className={`flex flex-col justify-between p-6 ${c.featured ? 'border-cyan-400/65 shadow-cyanGlow' : ''}`}>
+                <div>
+                  <span className="inline-block rounded-full bg-cyan-400/15 px-3 py-1 text-[10px] font-bold text-cyan-300">
+                    {c.badge}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-white">{c.title}</h3>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="font-display text-4xl font-bold text-cyan-300">
+                      <AnimatedCounter value={c.promoPrice} prefix="S/ " />
+                    </span>
+                    <span className="text-xs text-slate-500 line-through">S/ {c.regularPrice}</span>
+                  </div>
+                  <p className="mt-2 text-xs text-slate-400">{c.desc}</p>
+                  <ul className="mt-4 space-y-2 text-xs text-slate-200">
+                    {c.items.map((it) => (
+                      <li key={it} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={waLink(`Hola CyP Soluciones Digitales, quiero separar el ${c.title} a S/ ${c.promoPrice}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-wa mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>Pedir {c.title}</span>
+                </a>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
 
         {/* 4 COMBOS ESTRELLA */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

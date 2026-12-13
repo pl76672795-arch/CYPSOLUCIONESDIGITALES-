@@ -8,7 +8,7 @@ export function waLink(message) {
 export const NAV_LINKS = [
   { label: 'Inicio', to: '/' },
   { label: 'Servicios (27)', to: '/servicios' },
-  { label: 'Portafolio', to: '/portafolio' },
+  { label: 'Portafolio (10)', to: '/portafolio' },
   { label: 'Combos y Precios', to: '/precios', badge: true },
   { label: 'Contacto', to: '/contacto' },
 ];
@@ -19,6 +19,13 @@ export const SERVICE_CATEGORIES = [
   { id: 'nfc', label: 'NFC y Automatización' },
   { id: 'legal', label: 'Legal y Trámites' },
   { id: 'marketing', label: 'Video, Marca y Eventos' },
+];
+
+export const PORTFOLIO_CATEGORIES = [
+  { id: 'all', label: 'Todo (10)' },
+  { id: 'nfc', label: 'Tarjetas Digitales NFC (6)' },
+  { id: 'web', label: 'Webs y Sistemas (3)' },
+  { id: 'eventos', label: 'Invitaciones (1)' },
 ];
 
 export const LEGAL_HIGHLIGHTS = [
@@ -37,6 +44,49 @@ export const LEGAL_HIGHLIGHTS = [
   {
     title: 'Trámites SUNARP y pagos en Págalo.pe',
     desc: 'Gestión ágil de CRI, vigencias de poder, boletas informativas y tasas judiciales sin perder tiempo en colas.',
+  },
+];
+
+export const NFC_COMBOS = [
+  {
+    id: 'nfc-ejecutivo',
+    badge: '25% OFF · Individual',
+    title: 'Combo Ejecutivo NFC',
+    regularPrice: 115,
+    promoPrice: 85,
+    desc: 'Ideal para profesionales independientes, médicos, abogados y asesores comerciales.',
+    items: [
+      '1 Tarjeta Física con Chip NFC inteligente',
+      'Perfil Web Digital con botón «Guardar Contacto»',
+      'Código QR impreso de respaldo + redes y ubicación',
+    ],
+  },
+  {
+    id: 'nfc-local',
+    badge: '34% OFF · Negocio Local',
+    title: 'Combo Negocio Local + NFC',
+    regularPrice: 290,
+    promoPrice: 190,
+    desc: 'Conecta tu tarjeta NFC con posicionamiento en Google Maps y WhatsApp Business.',
+    items: [
+      '1 Tarjeta Física con Chip NFC + Perfil Web',
+      'Google Maps Pro (aparece en búsquedas de tu zona)',
+      'WhatsApp Business con catálogo y respuestas rápidas',
+    ],
+  },
+  {
+    id: 'nfc-equipo',
+    badge: '39% OFF · Equipos y Socios',
+    title: 'Combo Equipo / Oficina x3 NFC',
+    regularPrice: 345,
+    promoPrice: 210,
+    featured: true,
+    desc: 'Equipa a tus socios, fuerza de ventas o abogados con identidad NFC unificada.',
+    items: [
+      '3 Tarjetas Físicas con Chip NFC personalizadas',
+      '3 Perfiles Web individuales editables al instante',
+      'Ahorras S/ 135 frente al precio regular individual',
+    ],
   },
 ];
 
@@ -260,25 +310,10 @@ export const SERVICES = [
 
   // 2. TECNOLOGÍA NFC Y AUTOMATIZACIÓN
   {
-    id: 'automatizacion-ventas',
-    category: 'nfc',
-    icon: 'cpu',
-    discountTag: '30% OFF',
-    tag: 'Ventas en Piloto Automático',
-    title: 'Automatización de Ventas 24/7 (Agentes Inteligentes)',
-    regularPrice: 560,
-    promoPrice: 390,
-    comPrice: null,
-    pePrice: null,
-    pricePrefix: 'Desde ',
-    desc: 'Integramos asistentes virtuales inteligentes en tu WhatsApp, Instagram o web que responden dudas, envían precios y agendan clientes en segundos.',
-    features: ['Atención inmediata 24/7 sin perder clientes', 'Calificación automática de prospectos', 'Envío de catálogos, precios y agenda', 'Entrenado con la información exacta de tu negocio'],
-  },
-  {
     id: 'tarjeta-nfc',
     category: 'nfc',
     icon: 'nfc',
-    discountTag: '25% OFF · Lanzamiento',
+    discountTag: '25% OFF · 6 Demos en Vivo',
     tag: 'Corporativo · Profesional · Comercial',
     title: 'Tarjeta Digital + Chip NFC Inteligente',
     regularPrice: 115,
@@ -287,7 +322,9 @@ export const SERVICES = [
     pePrice: null,
     priceSuffix: '(solo perfil digital: S/ 60)',
     desc: 'Acerca tu tarjeta física NFC a cualquier celular y abre al instante tu perfil corporativo con botón de «Guardar Contacto», QR, redes y catálogo.',
-    features: ['Tarjeta física con chip NFC + QR impreso', 'Perfil digital editable (sin volver a imprimir)', 'Botón 1-clic para guardar tu contacto', 'Ideal para empresarios, abogados y vendedores'],
+    features: ['Tarjeta física con chip NFC + QR impreso', 'Perfil digital editable (sin volver a imprimir)', 'Botón 1-clic para guardar tu contacto', '6 modelos reales listos para probar en vivo'],
+    internalDemoLink: '/portafolio?cat=nfc',
+    internalDemoLabel: 'Ver 6 demos NFC',
   },
   {
     id: 'membresia-nfc',
@@ -303,6 +340,21 @@ export const SERVICES = [
     pricePrefix: 'Desde ',
     desc: 'Sistema de toque NFC para restaurantes y cafeterías: tus clientes tocan el token en mesa o su tarjeta VIP para acumular puntos, ver promos y abrir la carta.',
     features: ['Tokens NFC para mesas o tarjetas VIP físicas', 'Club de beneficios y cupones de recompra', 'Acceso instantáneo a la carta y reseñas Google', 'Aumenta la recurrencia de clientes cada semana'],
+  },
+  {
+    id: 'automatizacion-ventas',
+    category: 'nfc',
+    icon: 'cpu',
+    discountTag: '30% OFF',
+    tag: 'Ventas en Piloto Automático',
+    title: 'Automatización de Ventas 24/7 (Agentes Inteligentes)',
+    regularPrice: 560,
+    promoPrice: 390,
+    comPrice: null,
+    pePrice: null,
+    pricePrefix: 'Desde ',
+    desc: 'Integramos asistentes virtuales inteligentes en tu WhatsApp, Instagram o web que responden dudas, envían precios y agendan clientes en segundos.',
+    features: ['Atención inmediata 24/7 sin perder clientes', 'Calificación automática de prospectos', 'Envío de catálogos, precios y agenda', 'Entrenado con la información exacta de tu negocio'],
   },
   {
     id: 'embudos-linkbio',
@@ -346,7 +398,7 @@ export const SERVICES = [
     comPrice: null,
     pePrice: null,
     priceSuffix: '/mes (puntual desde S/ 35)',
-    desc: 'Soporte externo 100% confidencial para estudios jurídicos y abogados independientes: solo revisas, firmas y litigues.',
+    desc: 'Soporte externo 100% confidencial para estudios jurídicos y abogados independientes: solo revisas, firmas y litigas.',
     features: ['Borradores de escritos en Word y PDF', 'Seguimiento semanal de expedientes en CEJ', 'Escaneo, limpieza y unión de anexos PDF', 'Trámites SUNARP y pagos en Págalo.pe'],
   },
   {
@@ -518,23 +570,61 @@ export const SERVICES = [
 ];
 
 export const PORTFOLIO = [
+  // 6 REAL TARJETAS DE PRESENTACIÓN DIGITALES + NFC
   {
-    title: 'Catálogo CyP Invitaciones (19 Modelos)',
-    category: 'Web Multipágina & Audio',
-    desc: 'Plataforma editorial en React con 19 demos en vivo, simulador interactivo de 7 pantallas, cotizador inteligente y audio guía continua.',
-    url: INVITES_CATALOG_URL,
-    highlight: 'React + Motion 3D',
+    title: 'Diego Bustamante · Scalp Perú',
+    category: 'Tarjeta Digital NFC · Salud & Estética',
+    group: 'nfc',
+    desc: 'Perfil profesional interactivo para especialista capilar con reserva directa a WhatsApp, galería de resultados y ubicación.',
+    url: 'https://diego-bustamante-scalp-peru.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
   },
   {
-    title: 'Baby Shower · Sistema de Regalos en Vivo',
-    category: 'Sistema Interactivo',
-    desc: 'Invitación inteligente con lista de regalos conectada en tiempo real para que los invitados reserven sin repetir obsequios.',
-    url: 'https://invitacion-beby-shower.vercel.app/',
-    highlight: 'Tiempo Real',
+    title: 'Comvenia · Perfil Corporativo',
+    category: 'Tarjeta Digital NFC · Empresa',
+    group: 'nfc',
+    desc: 'Tarjeta digital empresarial con identidad corporativa, presentación de servicios, guardar contacto en 1 toque y enlaces directos.',
+    url: 'https://comvenia.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
   },
+  {
+    title: 'Piero Saravia · Tarjeta Profesional',
+    category: 'Tarjeta Digital NFC · Ejecutivo',
+    group: 'nfc',
+    desc: 'Diseño ejecutivo moderno listo para compartir por enlace, código QR o acercamiento con tarjeta física NFC.',
+    url: 'https://tarjeta-de-presentacion-piero-saravia.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
+  },
+  {
+    title: 'Maximiliano · Tarjeta Comercial',
+    category: 'Tarjeta Digital NFC · Negocios',
+    group: 'nfc',
+    desc: 'Perfil comercial de carga ultrarrápida en celular con botones de contacto inmediato, redes sociales y QR.',
+    url: 'https://tarjeta-de-presentacion-maximiliano.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
+  },
+  {
+    title: 'Muruhuay · Tarjeta Digital de Marca',
+    category: 'Tarjeta Digital NFC · Comercial',
+    group: 'nfc',
+    desc: 'Presentación digital personalizada para marca comercial con acceso directo a pedidos y atención por WhatsApp.',
+    url: 'https://tarjeta-de-presentacion-muruhuay.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
+  },
+  {
+    title: 'Modelo Ejecutivo Dorado & Oscuro',
+    category: 'Tarjeta Digital NFC · Premium',
+    group: 'nfc',
+    desc: 'Plantilla de alta estética ideal para abogados, gerentes, consultores e inmobiliarias con opción de chip NFC.',
+    url: 'https://phenomenal-nasturtium-3fe308.netlify.app/',
+    highlight: 'Perfil S/ 60 · Con Chip NFC S/ 85',
+  },
+
+  // WEBS, SISTEMAS Y EVENTOS
   {
     title: 'Estudio Jurídico Dra. Luz López',
     category: 'Web Corporativa & Google Maps',
+    group: 'web',
     desc: 'Sitio web institucional para firma de abogados en Lima con posicionamiento local, branding y captación directa.',
     url: 'https://www.abogadasasociadasluzlopez.pe',
     highlight: 'Dominio .pe + SEO',
@@ -542,9 +632,26 @@ export const PORTFOLIO = [
   {
     title: 'Riven Store (Tienda Online)',
     category: 'Catálogo & Tienda',
+    group: 'web',
     desc: 'Tienda digital moderna con dominio propio .shop, catálogo interactivo y pedidos rápidos directos a WhatsApp.',
     url: 'https://rivenstore.shop/',
     highlight: 'Dominio .shop',
+  },
+  {
+    title: 'Baby Shower · Sistema de Regalos en Vivo',
+    category: 'Sistema Interactivo',
+    group: 'web',
+    desc: 'Invitación inteligente con lista de regalos conectada en tiempo real para que los invitados reserven sin repetir obsequios.',
+    url: 'https://invitacion-beby-shower.vercel.app/',
+    highlight: 'Tiempo Real',
+  },
+  {
+    title: 'Catálogo CyP Invitaciones (19 Modelos)',
+    category: 'Web Multipágina & Audio',
+    group: 'eventos',
+    desc: 'Plataforma editorial en React con 19 demos en vivo, simulador interactivo de 7 pantallas, cotizador inteligente y audio guía continua.',
+    url: INVITES_CATALOG_URL,
+    highlight: 'React + Motion 3D',
   },
 ];
 

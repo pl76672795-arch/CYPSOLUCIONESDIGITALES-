@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Layers, ShieldCheck, Sparkles, Wifi, Scale, Video } from 'lucide-react';
-import { COMBOS, INVITES_CATALOG_URL, LEGAL_HIGHLIGHTS, waLink } from '../data/siteData';
+import { COMBOS, INVITES_CATALOG_URL, LEGAL_HIGHLIGHTS, PORTFOLIO, waLink } from '../data/siteData';
 import { WhatsAppIcon } from '../components/Icons3D';
 import AnimatedCounter from '../components/AnimatedCounter';
 import HeroNFC3D from '../components/HeroNFC3D';
@@ -97,7 +97,7 @@ export default function Home() {
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Agencia Digital Perú · 27 Servicios · Hasta 35% OFF</span>
+                <span>Agencia Digital Perú · 27 Servicios · Hasta 39% OFF</span>
               </div>
 
               <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[62px]">
@@ -129,6 +129,17 @@ export default function Home() {
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Hablar por WhatsApp</span>
                 </a>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-slate-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+                  Pago seguro 50/50 (Yape / Plin)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  Entrega rápida 24–72 h · Envíos NFC a todo el Perú
+                </span>
               </div>
 
               {/* Animated Key Metrics */}
@@ -235,6 +246,64 @@ export default function Home() {
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3B. LIVE NFC DIGITAL CARDS SHOWCASE (6 REAL DEMOS) */}
+      <section className="border-t border-cyan-400/10 bg-navy-900/45 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-400">
+                6 Modelos Reales en Vivo · Perfil S/ 60 · Chip NFC S/ 85
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+                Tarjetas Digitales &amp; Chip NFC en acción
+              </h2>
+            </div>
+            <Link
+              to="/portafolio?cat=nfc"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-5 py-2.5 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400/20"
+            >
+              <span>Ver las 6 tarjetas NFC</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PORTFOLIO.filter((x) => x.group === 'nfc').map((card) => (
+              <TiltCard key={card.title} className="flex flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-cyan-400/15 px-3 py-1 text-[10px] font-bold text-cyan-300">
+                      {card.category}
+                    </span>
+                    <Wifi className="h-4 w-4 rotate-90 text-cyan-400" />
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-bold text-white">{card.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{card.desc}</p>
+                </div>
+                <div className="mt-5 flex gap-2">
+                  <a
+                    href={card.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-cyber flex-1 rounded-full py-2.5 text-center text-xs font-extrabold"
+                  >
+                    Probar en vivo ↗
+                  </a>
+                  <a
+                    href={waLink(`Hola CyP Soluciones Digitales, me interesa una tarjeta como "${card.title}" (Perfil S/ 60 o con Chip NFC S/ 85).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-wa flex-1 rounded-full py-2.5 text-center text-xs font-bold"
+                  >
+                    Cotizar NFC
+                  </a>
+                </div>
+              </TiltCard>
+            ))}
           </div>
         </div>
       </section>

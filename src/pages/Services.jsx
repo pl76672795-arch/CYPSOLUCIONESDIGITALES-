@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ExternalLink, Search } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES, waLink } from '../data/siteData';
@@ -156,6 +156,14 @@ export default function Services() {
                     <span>Catálogo</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
+                )}
+                {srv.internalDemoLink && (
+                  <Link
+                    to={srv.internalDemoLink}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-cyan-400/40 py-2.5 text-xs font-bold text-cyan-300 hover:bg-cyan-400/15"
+                  >
+                    <span>{srv.internalDemoLabel || 'Ver demos'}</span>
+                  </Link>
                 )}
               </div>
             </TiltCard>
