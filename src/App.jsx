@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import CircuitBg from './components/CircuitBg';
+import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AudioManager from './components/AudioManager';
@@ -47,6 +48,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <div className="relative flex min-h-screen flex-col">
+        <ScrollProgress />
         <CircuitBg />
         <Navbar />
         <main className="flex-1">

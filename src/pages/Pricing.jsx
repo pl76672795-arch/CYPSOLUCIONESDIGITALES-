@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
-import { SERVICES, waLink } from '../data/siteData';
+import { Check, Sparkles } from 'lucide-react';
+import { COMBOS, SERVICES, waLink } from '../data/siteData';
+import AnimatedCounter from '../components/AnimatedCounter';
+import TiltCard from '../components/TiltCard';
 import { WhatsAppIcon } from '../components/Icons3D';
 
 export default function Pricing() {
   const [selectedId, setSelectedId] = useState('landing');
-  const [domain, setDomain] = useState('none'); // 'none' | 'com' | 'pe'
+  const [domain, setDomain] = useState('none');
+  const [addNfc, setAddNfc] = useState(false);
   const [addVideo, setAddVideo] = useState(false);
 
   const srv = SERVICES.find((s) => s.id === selectedId) || SERVICES[0];
@@ -23,11 +26,13 @@ export default function Pricing() {
     baseRegular = Math.round(srv.pePrice / 0.8);
   }
 
+  const nfcPromo = addNfc && selectedId !== 'tarjeta-nfc' ? 85 : 0;
+  const nfcRegular = addNfc && selectedId !== 'tarjeta-nfc' ? 115 : 0;
   const videoPromo = addVideo && selectedId !== 'videos' ? 80 : 0;
   const videoRegular = addVideo && selectedId !== 'videos' ? 100 : 0;
 
-  const totalPromo = basePromo + videoPromo;
-  const totalRegular = baseRegular + videoRegular;
+  const totalPromo = basePromo + nfcPromo + videoPromo;
+  const totalRegular = baseRegular + nfcRegular + videoRegular;
   const savings = Math.max(0, totalRegular - totalPromo);
 
   const domainLabel = !supportsDomain
@@ -38,9 +43,9 @@ export default function Pricing() {
         ? 'Con dominio .com incluido'
         : 'Con dominio .pe incluido';
 
-  const waMsg = `Hola CyP Soluciones Digitales, quiero aprovechar el 20% OFF:\n• Servicio: ${srv.title}\n• Dominio: ${domainLabel}${
-    videoPromo ? '\n• Extra: Video Promocional (+S/ 80)' : ''
-  }\n• Total Promo: S/ ${totalPromo} (Ahorro S/ ${savings})`;
+  const waMsg = `Hola CyP Soluciones Digitales, quiero cotizar:\n• Servicio: ${srv.title}\n• Dominio: ${domainLabel}${
+    nfcPromo ? '\n• Extra: Tarjeta Digital + Chip NFC (+S/ 85)' : ''
+  }${videoPromo ? '\n• Extra: Video Promocional (+S/ 80)' : ''}\n• Total Promo: S/ ${totalPromo} (Ahorro S/ ${savings})`;
 
   return (
     <div className="py-14 sm:py-20">
@@ -48,47 +53,78 @@ export default function Pricing() {
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-cyan-300">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Oferta por Tiempo Limitado · 20% OFF</span>
+            <span>Combos hasta 35% OFF · Cotizador en Vivo</span>
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold text-white sm:text-5xl">
-            Precios Claros y Cotizador Inteligente
+            Combos Estrella y Cotizador Inteligente
           </h1>
           <p className="mt-3 text-sm text-slate-300">
-            Elige tu plan, selecciona si lo quieres sin dominio, con <strong>.com</strong> o con <strong>.pe</strong>, y mira tu ahorro real al instante.
+            Elige uno de nuestros paquetes todo-en-uno o arma tu propia cotización a medida en segundos.
           </p>
         </motion.div>
 
+        {/* 4 COMBOS ESTRELLA */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {COMBOS.map((c) => (
+            <TiltCard key={c.id} className={`flex flex-col justify-between p-6 ${c.featured ? 'border-cyan-400/65 shadow-cyanGlow' : ''}`}>
+              <div>
+                <span className="inline-block rounded-full bg-cyan-400/15 px-3 py-1 text-[10px] font-bold text-cyan-300">
+                  {c.badge}
+                </span>
+                <h2 className="mt-3 font-display text-2xl font-bold text-white">{c.title}</h2>
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="font-display text-4xl font-bold text-cyan-300">
+                    <AnimatedCounter value={c.promoPrice} prefix="S/ " />
+                  </span>
+                  <span className="text-xs text-slate-500 line-through">S/ {c.regularPrice}</span>
+                </div>
+                <p className="mt-2 text-xs text-slate-400">{c.desc}</p>
+                <ul className="mt-4 space-y-2 text-xs text-slate-200">
+                  {c.items.map((it) => (
+                    <li key={it} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                href={waLink(`Hola CyP Soluciones Digitales, quiero separar el ${c.title} a S/ ${c.promoPrice}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-wa mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Elegir este Combo</span>
+              </a>
+            </TiltCard>
+          ))}
+        </div>
+
         {/* INTERACTIVE CALCULATOR */}
-        <div className="glass-panel mt-12 rounded-[32px] p-6 sm:p-10 border-cyan-400/35 shadow-cyanGlow">
+        <div className="glass-panel mt-14 rounded-[32px] p-6 sm:p-10 border-cyan-400/35 shadow-cyanGlow">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-cyan-300">
-                  1. Elige tu servicio principal
+                  1. Elige tu servicio principal (27 opciones)
                 </label>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                <select
+                  value={selectedId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setSelectedId(id);
+                    const found = SERVICES.find((x) => x.id === id);
+                    if (!found?.comPrice) setDomain('none');
+                  }}
+                  className="mt-2.5 w-full rounded-2xl border border-cyan-400/35 bg-navy-950 px-4 py-3.5 text-sm font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                >
                   {SERVICES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(item.id);
-                        if (!item.comPrice) setDomain('none');
-                      }}
-                      className={`rounded-2xl border p-4 text-left transition ${
-                        selectedId === item.id
-                          ? 'border-cyan-400 bg-cyan-400/15 text-white'
-                          : 'border-white/10 bg-navy-950/60 text-slate-300 hover:border-cyan-400/40'
-                      }`}
-                    >
-                      <span className="block font-display text-base font-bold">{item.title}</span>
-                      <span className="mt-1 block text-xs text-cyan-300">
-                        Desde S/ {item.promoPrice}{' '}
-                        <span className="text-slate-500 line-through">S/ {item.regularPrice}</span>
-                      </span>
-                    </button>
+                    <option key={item.id} value={item.id}>
+                      {item.title} — {item.pricePrefix || ''}S/ {item.promoPrice} ({item.discountTag})
+                    </option>
                   ))}
-                </div>
+                </select>
               </div>
 
               {supportsDomain && (
@@ -120,43 +156,57 @@ export default function Pricing() {
                 </div>
               )}
 
-              {selectedId !== 'videos' && (
-                <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-cyan-400/25 bg-navy-950/60 p-4">
-                  <div>
-                    <span className="block text-sm font-bold text-white">Agregar Video Promocional para Redes</span>
-                    <span className="block text-xs text-slate-400">Comercial vertical para TikTok / Reels (antes S/ 100)</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-display text-lg font-bold text-cyan-300">+S/ 80</span>
-                    <input
-                      type="checkbox"
-                      checked={addVideo}
-                      onChange={(e) => setAddVideo(e.target.checked)}
-                      className="h-5 w-5 accent-cyan-400"
-                    />
-                  </div>
-                </label>
-              )}
+              <div className="space-y-3">
+                {selectedId !== 'tarjeta-nfc' && (
+                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-cyan-400/25 bg-navy-950/60 p-4">
+                    <div>
+                      <span className="block text-sm font-bold text-white">Sumar Tarjeta Digital + Chip NFC</span>
+                      <span className="block text-xs text-slate-400">25% OFF · Perfil corporativo + tarjeta física (antes S/ 115)</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-lg font-bold text-cyan-300">+S/ 85</span>
+                      <input type="checkbox" checked={addNfc} onChange={(e) => setAddNfc(e.target.checked)} className="h-5 w-5 accent-cyan-400" />
+                    </div>
+                  </label>
+                )}
+
+                {selectedId !== 'videos' && (
+                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-cyan-400/25 bg-navy-950/60 p-4">
+                    <div>
+                      <span className="block text-sm font-bold text-white">Sumar Video Promocional para Redes</span>
+                      <span className="block text-xs text-slate-400">20% OFF · Comercial vertical TikTok/Reels (antes S/ 100)</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-lg font-bold text-cyan-300">+S/ 80</span>
+                      <input type="checkbox" checked={addVideo} onChange={(e) => setAddVideo(e.target.checked)} className="h-5 w-5 accent-cyan-400" />
+                    </div>
+                  </label>
+                )}
+              </div>
             </div>
 
-            {/* SUMMARY PANEL */}
             <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-cyan-400/35 bg-navy-950/90 p-7">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-400">
                   Resumen de Cotización
                 </span>
                 <div className="mt-3 flex items-baseline gap-3">
-                  <span className="font-display text-5xl font-bold text-white">S/ {totalPromo}</span>
-                  <span className="text-lg text-slate-500 line-through">S/ {totalRegular}</span>
+                  <span className="font-display text-5xl font-bold text-white">
+                    <AnimatedCounter value={totalPromo} prefix="S/ " duration={550} />
+                  </span>
+                  {savings > 0 && <span className="text-lg text-slate-500 line-through">S/ {totalRegular}</span>}
                 </div>
-                <p className="mt-2 inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">
-                  ¡Ahorras S/ {savings} con la promo 20% OFF!
-                </p>
+                {savings > 0 && (
+                  <p className="mt-2 inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">
+                    ¡Ahorras S/ {savings} con esta tarifa promocional!
+                  </p>
+                )}
 
                 <div className="my-6 h-px bg-cyan-400/20" />
                 <ul className="space-y-2 text-xs text-slate-300">
-                  <li>• Plan: <strong className="text-white">{srv.title}</strong></li>
+                  <li>• Servicio: <strong className="text-white">{srv.title}</strong></li>
                   <li>• Dominio: <strong className="text-white">{domainLabel}</strong></li>
+                  {nfcPromo > 0 && <li>• Extra: <strong className="text-white">Tarjeta Digital + Chip NFC (+S/ 85)</strong></li>}
                   {videoPromo > 0 && <li>• Extra: <strong className="text-white">Video Promocional (+S/ 80)</strong></li>}
                   <li>• Pago seguro: <strong className="text-cyan-300">50% adelanto / 50% contra entrega</strong></li>
                 </ul>
@@ -169,7 +219,7 @@ export default function Pricing() {
                 className="btn-wa mt-8 flex w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-bold"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>Separar mi 20% OFF por WhatsApp</span>
+                <span>Separar mi proyecto por WhatsApp</span>
               </a>
             </div>
           </div>

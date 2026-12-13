@@ -2,6 +2,21 @@ import React from 'react';
 
 export function Icon3D({ name, className = 'h-7 w-7' }) {
   switch (name) {
+    case 'nfc':
+      return (
+        <svg className={className} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cypNfc" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#BAE6FD" />
+              <stop offset="55%" stopColor="#00D2FF" />
+              <stop offset="100%" stopColor="#0369A1" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="8" width="28" height="20" rx="4" fill="#0C1E38" stroke="url(#cypNfc)" strokeWidth="2" />
+          <path d="M18 14C20.2 15.5 20.2 20.5 18 22M22 12C25.5 14.8 25.5 21.2 22 24" stroke="#00D2FF" strokeWidth="2" strokeLinecap="round" />
+          <rect x="9" y="14" width="6" height="8" rx="1.5" fill="#FDE68A" />
+        </svg>
+      );
     case 'globe':
       return (
         <svg className={className} viewBox="0 0 36 36" fill="none" aria-hidden="true">
