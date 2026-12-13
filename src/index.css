@@ -16,13 +16,13 @@
 .cyber-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(0, 210, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 210, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 210, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.055) 1px, transparent 1px);
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(12, 30, 56, 0.72) 0%, rgba(6, 16, 32, 0.88) 100%);
-  backdrop-filter: blur(16px);
+  background: linear-gradient(145deg, rgba(12, 30, 56, 0.74) 0%, rgba(5, 14, 28, 0.90) 100%);
+  backdrop-filter: blur(18px);
   border: 1px solid rgba(0, 210, 255, 0.18);
 }
 
@@ -67,4 +67,19 @@
 
 .wa-pulse {
   animation: pulseWa 2.4s infinite;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }

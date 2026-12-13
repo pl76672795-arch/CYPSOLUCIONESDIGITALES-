@@ -6,7 +6,7 @@ import { WhatsAppIcon } from './Icons3D';
 export default function Footer() {
   return (
     <>
-      <footer className="border-t border-cyan-400/15 bg-navy-950/90 text-slate-300">
+      <footer className="border-t border-cyan-400/15 bg-navy-950/95 text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -20,7 +20,7 @@ export default function Footer() {
                 </div>
               </div>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-                Desarrollo web profesional, sistemas a medida, catálogos con cotizador para tiendas y ferreterías, comerciales digitales e invitaciones interactivas para todo el Perú.
+                27 soluciones tecnológicas: páginas web, sistemas a medida, tarjetas y membresías NFC, automatización de ventas 24/7, trámites online (SUNARP, Págalo.pe, RENIEC), asistencia legal y producción comercial.
               </p>
             </div>
 
@@ -43,10 +43,10 @@ export default function Footer() {
             <div className="md:col-span-4">
               <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-400">Atención Inmediata</h3>
               <p className="mt-4 text-sm text-slate-400">
-                Aprovecha el 20% OFF de temporada. Separa con el 50% por Yape o Plin y recibe avances reales en vivo.
+                Aprovecha descuentos de 20% a 35% OFF en nuestros Combos Estrella. Separa con el 50% por Yape o Plin y recibe avances reales en vivo.
               </p>
               <a
-                href={waLink('Hola CyP Soluciones Digitales, quiero cotizar un proyecto web o sistema.')}
+                href={waLink('Hola CyP Soluciones Digitales, quiero cotizar un proyecto web, NFC o sistema.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-wa mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold"
@@ -66,7 +66,7 @@ export default function Footer() {
       </footer>
 
       <a
-        href={waLink('Hola CyP Soluciones Digitales, vengo de su web y quiero cotizar mi proyecto con 20% OFF.')}
+        href={waLink('Hola CyP Soluciones Digitales, vengo de su web y quiero cotizar mi proyecto.')}
         target="_blank"
         rel="noopener noreferrer"
         className="wa-pulse fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-waGreen px-4 py-3 text-xs font-extrabold text-white shadow-waGlow transition hover:scale-105 hover:bg-waHover sm:px-5 sm:py-3.5 sm:text-sm"

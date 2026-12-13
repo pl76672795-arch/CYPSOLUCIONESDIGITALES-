@@ -22,7 +22,7 @@ export default function Navbar() {
               CyP <span className="text-cyan-400">Soluciones</span>
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
-              Tecnología &amp; Desarrollo
+              Web · Sistemas · NFC
             </span>
           </div>
         </Link>
@@ -50,13 +50,13 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href={waLink('Hola CyP Soluciones Digitales, quiero aprovechar el 20% OFF y cotizar un proyecto.')}
+            href={waLink('Hola CyP Soluciones Digitales, quiero cotizar mi proyecto y aprovechar las promos vigentes.')}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-wa hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold sm:inline-flex"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            <span>Cotizar 20% OFF</span>
+            <span>Cotizar Proyecto</span>
           </a>
           <button
             type="button"
@@ -85,7 +85,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href={waLink('Hola CyP Soluciones Digitales, quiero cotizar mi proyecto con el 20% OFF.')}
+              href={waLink('Hola CyP Soluciones Digitales, quiero cotizar mi proyecto.')}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-wa mt-3 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold"

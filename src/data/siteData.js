@@ -540,11 +540,11 @@ export const PORTFOLIO = [
     highlight: 'Dominio .pe + SEO',
   },
   {
-    title: 'RivenFlaw Store (Catálogo Tienda)',
+    title: 'Riven Store (Tienda Online)',
     category: 'Catálogo & Tienda',
-    desc: 'Catálogo digital de alto impacto visual con secciones dinámicas y pedidos rápidos directos a WhatsApp.',
-    url: 'https://rivenflawtienda.netlify.app/',
-    highlight: 'E-Commerce Rápido',
+    desc: 'Tienda digital moderna con dominio propio .shop, catálogo interactivo y pedidos rápidos directos a WhatsApp.',
+    url: 'https://rivenstore.shop/',
+    highlight: 'Dominio .shop',
   },
 ];
 

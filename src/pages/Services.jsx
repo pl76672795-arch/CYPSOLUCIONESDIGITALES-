@@ -1,13 +1,41 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, ExternalLink } from 'lucide-react';
+import { Check, ExternalLink, Search } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES, waLink } from '../data/siteData';
 import { Icon3D, WhatsAppIcon } from '../components/Icons3D';
 import TiltCard from '../components/TiltCard';
 
 export default function Services() {
-  const [cat, setCat] = useState('all');
-  const filtered = cat === 'all' ? SERVICES : SERVICES.filter((s) => s.category === cat);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCat = searchParams.get('cat') || 'all';
+  const [cat, setCat] = useState(initialCat);
+  const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    const paramCat = searchParams.get('cat');
+    if (paramCat) setCat(paramCat);
+  }, [searchParams]);
+
+  const filtered = SERVICES.filter((s) => {
+    const matchCat = cat === 'all' || s.category === cat;
+    const q = query.trim().toLowerCase();
+    const matchQ =
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.desc.toLowerCase().includes(q) ||
+      s.tag.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  function selectCat(id) {
+    setCat(id);
+    if (id === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ cat: id });
+    }
+  }
 
   return (
     <div className="py-14 sm:py-20">
@@ -20,28 +48,47 @@ export default function Services() {
             Web, Sistemas, NFC, Trámites Online y Marketing
           </h1>
           <p className="mt-3 text-sm text-slate-300 sm:text-base">
-            Filtra por división y elige el servicio exacto que tu negocio, restaurante o estudio necesita hoy.
+            Busca por palabra clave o filtra por división para encontrar en segundos la solución exacta que necesitas.
           </p>
         </motion.div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {SERVICE_CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setCat(c.id)}
-              className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
-                cat === c.id
-                  ? 'btn-cyber'
-                  : 'border border-cyan-400/25 bg-navy-900/70 text-slate-300 hover:border-cyan-400/60 hover:text-white'
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
+        {/* Search + Category Filter Panel */}
+        <div className="glass-panel mt-8 rounded-3xl p-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-4 top-3 h-4 w-4 text-cyan-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Buscar: NFC, SUNARP, landing, tienda, restaurante..."
+                className="w-full rounded-full border border-cyan-400/30 bg-navy-950/85 py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+            <p className="text-xs font-bold text-slate-400">
+              Mostrando <span className="text-cyan-300">{filtered.length}</span> de {SERVICES.length} servicios
+            </p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {SERVICE_CATEGORIES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => selectCat(c.id)}
+                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
+                  cat === c.id
+                    ? 'btn-cyber'
+                    : 'border border-cyan-400/25 bg-navy-950/70 text-slate-300 hover:border-cyan-400/60 hover:text-white'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((srv) => (
             <TiltCard key={srv.id} className="flex h-full flex-col justify-between p-6">
               <div>
